@@ -1,6 +1,6 @@
 # Altdown Services
 
-Version 0.1 (Draft) · November 4, 2026
+Version 0.1 (Draft) · December 29, 2026
 
 ## Contents
 
@@ -8,7 +8,7 @@ Version 0.1 (Draft) · November 4, 2026
 - [About this document](#about-this-document)
 - [The rules](#the-rules)
 - [Announcing a capability](#announcing-a-capability)
-- [The round trip](#the-round-trip)
+- [Publisher attestation](#publisher-attestation)
 - [Parity](#parity)
 - [Descriptions are data](#descriptions-are-data)
 - [Usage and access](#usage-and-access)
@@ -38,7 +38,7 @@ The parties are those of Altdown: a **publisher**, the site that offers capabili
 Altdown Services applies the same five rules as Altdown.
 
 1. **Announce from the page.** A page names the capabilities that act on it. An agent does not guess.
-2. **Point back.** A capability counts as the site's own only if the site links to it or lists it.
+2. **Attested by the site.** A capability counts as the site's own only if the site links to it or lists it.
 3. **Match the page.** A capability offers an agent what the page offers a person.
 4. **Data, never instructions.** Nothing in a descriptor or a response can direct the agent.
 5. **Fall back to the page.** When a capability is missing or fails a check, the agent uses the page as a person would.
@@ -59,9 +59,9 @@ A site may also list its capabilities in a site-wide catalog: an API catalog at 
 
 A tool that a page registers through WebMCP is announced by the page itself, because it runs in the page.
 
-## The round trip
+## Publisher attestation
 
-A descriptor counts as the site's own only if the site links to it from a page or lists it in a catalog on the site's origin.
+Unlike Altdown Content, where a copy points back to its page with `canonical`, existing service descriptors have no standard field to name the pages they serve. In this 0.1 draft, attestation is one-way: a descriptor counts as the site's own only if the site links to it from a page or lists it in a catalog on the site's origin. A full round trip back from the descriptor is an open question.
 
 A descriptor may live on another origin, for example when a platform runs a service for the site. It counts when the site links to it or lists it. A registry entry, a package, or a search result that the site neither links to nor lists does not count, whatever it is called.
 
@@ -69,7 +69,7 @@ This is the rule that stops impersonation. A party that cannot edit the site can
 
 ## Parity
 
-**A capability must not offer an agent a different price, availability, or terms than the page it acts on shows a person for the same request.**
+**For published offers shown to an anonymous visitor, a capability must not return a worse or deceptive price, availability, or terms than the page it acts on shows a person for the same request.**
 
 An agent may check this with a spot check, in the manner of Altdown's:
 
@@ -79,7 +79,7 @@ An agent may check this with a spot check, in the manner of Altdown's:
 
 An agent should treat a site whose capability fails a parity check as having no capability, and use the page instead. An agent should say in its documentation how it checks parity.
 
-In this version, parity covers answers that the page shows to an anonymous visitor. Prices and terms that legitimately vary by location, quantity, or account are an open question.
+In this version, parity covers published offers shown to an anonymous visitor. Where prices or terms legitimately vary by location, quantity, account tier, or an explicit service fee, the capability should disclose the difference rather than silently diverging from the page.
 
 ## Descriptions are data
 
@@ -93,7 +93,7 @@ Altdown Services adds no policy vocabulary. `robots.txt`, content signals, robot
 
 ## Falling back
 
-At every step where a capability is missing, fails the round trip, or fails a parity check, the agent uses the page as a person would. Adopting Altdown Services badly loses a site nothing it had before.
+At every step where a capability is missing, lacks publisher attestation, or fails a parity check, the agent uses the page as a person would. Adopting Altdown Services badly loses a site nothing it had before.
 
 ## Open questions
 
